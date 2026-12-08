@@ -1,1 +1,83 @@
-<h1>กำลังเชื่อมต่อระบบจองคิวแพทย์แผนไทย...</h1>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กำลังเชื่อมต่อระบบจองคิวแพทย์แผนไทย สสจ.เพชรบูรณ์</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #f4f1ea; color: #1f2937; padding: 20px; text-align: center;
+    }
+    .loader-card {
+      background: #ffffff; padding: 32px 24px; border-radius: 18px; max-width: 400px; width: 100%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-top: 6px solid #0f4c3a;
+    }
+    .spinner {
+      width: 48px; height: 48px; border: 5px solid #e6efe9; border-top-color: #0f4c3a;
+      border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 18px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h2 { margin: 0 0 8px; font-size: 19px; color: #0f4c3a; }
+    p { margin: 0; font-size: 14px; color: #6b7280; line-height: 1.6; }
+    .err-box {
+      display: none; margin-top: 16px; padding: 12px; border-radius: 10px;
+      background: #fee2e2; color: #991b1b; font-size: 13px; text-align: left;
+    }
+    .btn-retry {
+      display: inline-block; margin-top: 14px; padding: 10px 20px; background: #0f4c3a;
+      color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-card">
+    <div class="spinner" id="spinner"></div>
+    <h2 id="statusTitle">กำลังเชื่อมต่อบัญชี LINE...</h2>
+    <p id="statusDesc">กรุณารอสักครู่ ระบบกำลังพาเข้าสู่หน้าจองคิวแพทย์แผนไทย สสจ.เพชรบูรณ์</p>
+    <div class="err-box" id="errBox"></div>
+    <a href="https://script.google.com/macros/s/AKfycbwAXKZ1WUC4TQSPRs3tOPLmxfgXLmPJaJtY5AaHy3AYHgTVSc6rKklRMdMD9Ec0viLqSg/exec" class="btn-retry" id="fallbackBtn" style="display:none;">เข้าสู่หน้าจองคิวแบบปกติ</a>
+  </div>
+
+  <script>
+    const LIFF_ID = "2013051749-FGtMfMBk";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwAXKZ1WUC4TQSPRs3tOPLmxfgXLmPJaJtY5AaHy3AYHgTVSc6rKklRMdMD9Ec0viLqSg/exec";
+
+    async function initLiffBridge() {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+
+        if (!liff.isLoggedIn()) {
+          liff.login({ redirectUri: window.location.href });
+          return;
+        }
+
+        const profile = await liff.getProfile();
+        const lineUserId = profile.userId || "";
+        const lineDisplayName = profile.displayName || "";
+
+        document.getElementById("statusTitle").innerText = "เชื่อมต่อสำเร็จ กำลังเปิดระบบจองคิว...";
+
+        const targetUrl = new URL(GAS_WEBAPP_URL);
+        targetUrl.searchParams.set("lineUid", lineUserId);
+        targetUrl.searchParams.set("lineName", lineDisplayName);
+
+        window.location.replace(targetUrl.toString());
+      } catch (err) {
+        document.getElementById("spinner").style.display = "none";
+        document.getElementById("statusTitle").innerText = "เกิดข้อผิดพลาดในการเชื่อมต่อ LINE";
+        document.getElementById("statusDesc").innerText = "ท่านสามารถกดปุ่มด้านล่างเพื่อเข้าสู่ระบบจองคิวด้วยเบอร์โทรศัพท์ได้ทันที";
+        const errBox = document.getElementById("errBox");
+        errBox.style.display = "block";
+        errBox.innerText = "รายละเอียด: " + (err.message || err);
+        document.getElementById("fallbackBtn").style.display = "inline-block";
+      }
+    }
+
+    window.onload = initLiffBridge;
+  </script>
+</body>
+</html>
