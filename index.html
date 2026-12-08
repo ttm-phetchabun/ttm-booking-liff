@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>กำลังเชื่อมต่อระบบจองคิวแพทย์แผนไทย สสจ.เพชรบูรณ์</title>
+  <title>ระบบจองคิวออนไลน์เพื่อเข้ารับบริการแพทย์แผนไทย สสจ.เพชรบูรณ์</title>
+  <meta name="description" content="กลุ่มงานการแพทย์แผนไทยและการแพทย์ทางเลือก สำนักงานสาธารณสุขจังหวัดเพชรบูรณ์">
+  <meta property="og:title" content="ระบบจองคิวออนไลน์เพื่อเข้ารับบริการแพทย์แผนไทย">
+  <meta property="og:description" content="กลุ่มงานการแพทย์แผนไทยฯ สำนักงานสาธารณสุขจังหวัดเพชรบูรณ์">
+  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1an6nvhqg-q7Utt9fMu2-YPXC0oYh831Y">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
@@ -36,8 +40,8 @@
 <body>
   <div class="loader-card">
     <div class="spinner" id="spinner"></div>
-    <h2 id="statusTitle">กำลังเชื่อมต่อบัญชี LINE...</h2>
-    <p id="statusDesc">กรุณารอสักครู่ ระบบกำลังพาเข้าสู่หน้าจองคิวแพทย์แผนไทย สสจ.เพชรบูรณ์</p>
+    <h2 id="statusTitle"></h2>
+    <p id="statusDesc"></p>
     <div class="err-box" id="errBox"></div>
     <a href="https://script.google.com/macros/s/AKfycbwAXKZ1WUC4TQSPRs3tOPLmxfgXLmPJaJtY5AaHy3AYHgTVSc6rKklRMdMD9Ec0viLqSg/exec" class="btn-retry" id="fallbackBtn" style="display:none;">เข้าสู่หน้าจองคิวแบบปกติ</a>
   </div>
@@ -47,6 +51,9 @@
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwAXKZ1WUC4TQSPRs3tOPLmxfgXLmPJaJtY5AaHy3AYHgTVSc6rKklRMdMD9Ec0viLqSg/exec";
 
     async function initLiffBridge() {
+      document.getElementById("statusTitle").innerText = "กำลังเชื่อมต่อบัญชี LINE...";
+      document.getElementById("statusDesc").innerText = "กรุณารอสักครู่ ระบบกำลังพาเข้าสู่หน้าจองคิวแพทย์แผนไทย สสจ.เพชรบูรณ์";
+
       try {
         await liff.init({ liffId: LIFF_ID });
 
